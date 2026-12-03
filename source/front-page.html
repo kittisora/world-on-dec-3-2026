@@ -4,51 +4,60 @@
 <meta charset="utf-8">
 <title>The world on Thursday 3 December 2026</title>
 <style>
-  /* One 1024 x 1024 front page: a masthead naming the day, two lead stories, three second-rank
-     stories, three short ones and a one-line "also" strip. Every picture is drawn below in SVG. */
+  /* One 1024 x 1024 front page for Thursday 3 December 2026:
+     masthead with the date, a strip of the day's numbers, eleven drawn and numbered stories,
+     a world map pinning them, and twelve more one-line stories. Every picture is SVG drawn here. */
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1024px; height: 1024px; overflow: hidden; }
   body { background: #efe9dc; color: #16181d; font-family: "Segoe UI", Arial, sans-serif; }
+  .cond { font-family: "Bahnschrift", "Arial Narrow", sans-serif; }
 
   .page {
-    width: 1024px; height: 1024px; padding: 14px;
-    display: grid; gap: 10px;
-    grid-template-rows: 132px 316px 272px 196px 40px;
+    width: 1024px; height: 1024px; padding: 12px;
+    display: grid; gap: 8px;
+    grid-template-rows: 94px 60px 262px 192px 192px 150px;
   }
 
   /* ---- masthead ---- */
   .masthead {
-    background: #121826; color: #f6f1e6; border-bottom: 6px solid #d1352b;
-    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    background: #121826; color: #f6f1e6; border-bottom: 5px solid #d1352b;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
   }
-  .masthead .kicker { font: 700 17px "Bahnschrift", "Arial Narrow", sans-serif; letter-spacing: 5px; color: #f2b84b; white-space: nowrap; }
-  .masthead .date { font: 700 66px/1 Georgia, "Times New Roman", serif; letter-spacing: -1px; margin-top: 8px; white-space: nowrap; }
+  .masthead .kicker { font: 700 14px "Bahnschrift", "Arial Narrow", sans-serif; letter-spacing: 5px; color: #f2b84b; white-space: nowrap; }
+  .masthead .date { font: 700 56px/1 Georgia, "Times New Roman", serif; letter-spacing: -1px; margin-top: 5px; white-space: nowrap; }
+
+  /* ---- the day in numbers ---- */
+  .numbers { display: grid; grid-template-columns: repeat(6, 1fr); background: #fffdf8; border: 1px solid #d9d0bd; }
+  .numbers div { padding: 5px 9px 0; border-left: 1px solid #e4dccb; }
+  .numbers div:first-child { border-left: none; }
+  .numbers b { display: block; font: 700 25px/1 "Bahnschrift", "Arial Narrow", sans-serif; color: #b42318; }
+  .numbers span { display: block; font-size: 11px; line-height: 1.2; color: #3c4150; margin-top: 3px; }
 
   /* ---- story tiles ---- */
-  .row { display: grid; gap: 10px; }
-  .row.two { grid-template-columns: 1fr 1fr; }
-  .row.three { grid-template-columns: 1fr 1fr 1fr; }
+  .row { display: grid; gap: 8px; }
+  .row.three { grid-template-columns: repeat(3, 1fr); }
+  .row.four { grid-template-columns: repeat(4, 1fr); }
 
-  .tile { background: #fffdf8; border-top: 6px solid var(--accent); overflow: hidden; display: flex; flex-direction: column; }
-  .tile svg { display: block; width: 100%; flex: none; }
-  .tile .words { padding: 7px 11px 0; }
-  .tag { font: 700 12px "Bahnschrift", "Arial Narrow", sans-serif; letter-spacing: 2.5px; color: var(--accent); text-transform: uppercase; }
-  .tile h2 { font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-stretch: condensed; font-weight: 700; line-height: 1.02; text-transform: uppercase; margin-top: 2px; }
-  .tile p { color: #3c4150; margin-top: 4px; line-height: 1.22; }
+  .tile { position: relative; background: #fffdf8; border-top: 5px solid var(--accent); overflow: hidden; }
+  .tile svg { display: block; width: 100%; }
+  .tile .words { padding: 5px 9px 0; }
+  .num {
+    position: absolute; left: 7px; top: 10px; width: 22px; height: 22px; border-radius: 50%;
+    background: #121826; color: #fff; border: 2px solid #fff;
+    font: 700 12px/18px "Bahnschrift", Arial, sans-serif; text-align: center;
+  }
+  .tag { font: 700 10.5px "Bahnschrift", "Arial Narrow", sans-serif; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; }
+  .tile h2 { font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-stretch: condensed; font-weight: 700; line-height: 1.04; margin-top: 1px; }
+  .tile p { color: #3c4150; margin-top: 3px; line-height: 1.22; }
+  .src { color: #8a8273; font-style: italic; white-space: nowrap; }
 
-  .lead svg { height: 178px; }
-  .lead h2 { font-size: 33px; }
-  .lead p { font-size: 15.5px; }
+  .lead svg { height: 122px; }
+  .lead h2 { font-size: 21px; }
+  .lead p { font-size: 12.5px; }
 
-  .second svg { height: 134px; }
-  .second h2 { font-size: 25px; }
-  .second p { font-size: 13.5px; }
-
-  .short { flex-direction: row; }
-  .short svg { width: 118px; height: 100%; }
-  .short .words { padding: 9px 11px 0 12px; }
-  .short h2 { font-size: 23px; }
-  .short p { font-size: 13px; }
+  .small svg { height: 78px; }
+  .small h2 { font-size: 16.5px; }
+  .small p { font-size: 11.3px; }
 
   .mideast { --accent: #c2410c; }
   .europe  { --accent: #1d4ed8; }
@@ -57,14 +66,17 @@
   .usa     { --accent: #0f766e; }
   .americas{ --accent: #15803d; }
   .asia    { --accent: #a16207; }
+  .space   { --accent: #334155; }
 
-  /* ---- "also" strip ---- */
-  .also {
-    background: #121826; color: #e8e3d6; display: flex; align-items: center; gap: 14px; padding: 0 16px;
-    font: 600 15px "Bahnschrift", "Arial Narrow", sans-serif; letter-spacing: .3px; white-space: nowrap; overflow: hidden;
-  }
-  .also b { color: #f2b84b; letter-spacing: 3px; }
-  .also i { font-style: normal; color: #d1352b; }
+  /* ---- map and "also" list ---- */
+  .bottom { display: grid; grid-template-columns: 336px 1fr; gap: 8px; }
+  .box { background: #fffdf8; border-top: 5px solid #121826; padding: 4px 9px 0; overflow: hidden; }
+  .box h3 { font: 700 11px "Bahnschrift", "Arial Narrow", sans-serif; letter-spacing: 2.5px; color: #121826; }
+  .map svg { display: block; width: 318px; height: 117px; margin-top: 2px; }
+  .also ul { list-style: none; columns: 2; column-gap: 16px; margin-top: 3px; }
+  .also li { font-size: 11.2px; line-height: 1.27; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .also li b { color: #b42318; font-family: "Bahnschrift", Arial, sans-serif; margin-right: 3px; }
+  .also .note { font-size: 9.3px; color: #6b6456; margin-top: 3px; line-height: 1.2; border-top: 1px solid #e4dccb; padding-top: 2px; }
 </style>
 </head>
 <body>
@@ -75,10 +87,20 @@
     <div class="date">Thursday 3 December 2026</div>
   </header>
 
+  <section class="numbers">
+    <div><b>4 dead</b><span>as a Russian missile hits a Kyiv shopping centre</span></div>
+    <div><b>2 °C+</b><span>November: first month this far above pre-industrial</span></div>
+    <div><b>−12%</b><span>bitcoin's plunge to a two-year low on an AI warning</span></div>
+    <div><b>20,000+</b><span>tents of displaced Gazans flooded by a storm</span></div>
+    <div><b>177–65</b><span>India's upper-house vote to enlarge parliament</span></div>
+    <div><b>9 years</b><span>now final for South Korea's former first lady</span></div>
+  </section>
+
   <!-- ===================== lead stories ===================== -->
-  <section class="row two">
+  <section class="row three">
 
     <article class="tile lead mideast">
+      <div class="num">1</div>
       <svg viewBox="0 0 493 178" preserveAspectRatio="xMidYMid slice" aria-label="Oil tanker exploding on a sea mine in the Strait of Hormuz">
         <defs>
           <linearGradient id="hzSky" x1="0" y1="0" x2="0" y2="1">
@@ -89,29 +111,24 @@
           </linearGradient>
         </defs>
         <rect width="493" height="178" fill="url(#hzSky)"/>
-        <!-- the two shores of the strait on the horizon -->
         <path d="M0 98 L30 86 L62 92 L96 80 L130 90 L160 96 L160 106 L0 106 Z" fill="#7b5446"/>
         <path d="M380 100 L410 92 L440 97 L470 88 L493 94 L493 106 L380 106 Z" fill="#86604e"/>
-        <text x="14" y="24" fill="#3a2320" font-family="Bahnschrift, Arial" font-weight="700" font-size="14" letter-spacing="3">STRAIT OF HORMUZ</text>
         <rect y="104" width="493" height="74" fill="url(#hzSea)"/>
         <path d="M10 150 q12 -5 24 0 t24 0 M120 164 q12 -5 24 0 t24 0 M330 158 q12 -5 24 0 t24 0 M440 170 q10 -4 20 0" stroke="#5f97a6" stroke-width="2" fill="none"/>
-        <!-- smoke column rising from the blast -->
+        <text x="20" y="170" fill="#d6eef3" font-family="Bahnschrift, Arial" font-weight="700" font-size="16" letter-spacing="3">STRAIT OF HORMUZ</text>
         <g fill="#3a3535" opacity=".88">
           <circle cx="268" cy="70" r="26"/><circle cx="284" cy="46" r="24"/><circle cx="300" cy="24" r="22"/>
           <circle cx="322" cy="8" r="22"/><circle cx="250" cy="58" r="18"/>
         </g>
-        <!-- the tanker: bridge at the stern, long cargo deck, red lower hull -->
         <rect x="62" y="70" width="48" height="36" fill="#ece6da"/>
         <rect x="66" y="76" width="40" height="7" fill="#2b3a44"/>
         <rect x="74" y="54" width="16" height="17" fill="#c5302b"/><rect x="74" y="54" width="16" height="4" fill="#1b1b1b"/>
         <line x1="112" y1="102" x2="432" y2="102" stroke="#5d5d5d" stroke-width="3"/>
         <path d="M40 106 H440 L460 110 L454 120 H46 Z" fill="#1e1e1e"/>
         <path d="M46 120 H454 L438 138 H62 Z" fill="#8c2320"/>
-        <!-- the explosion at the hull -->
         <polygon points="310,100 282,92 296,66 270,80 262,52 254,80 228,66 242,92 214,100 242,108 228,134 254,120 262,148 270,120 296,134 282,108" fill="#ff7a1a"/>
         <polygon points="310,100 282,92 296,66 270,80 262,52 254,80 228,66 242,92 214,100 242,108 228,134 254,120 262,148 270,120 296,134 282,108" fill="#ffd84a" transform="translate(262 100) scale(.55) translate(-262 -100)"/>
         <g fill="#eaf6f8"><circle cx="214" cy="140" r="3"/><circle cx="312" cy="144" r="3.5"/><circle cx="232" cy="152" r="2.5"/><circle cx="296" cy="154" r="2.5"/></g>
-        <!-- another mine waiting below the surface -->
         <line x1="412" y1="160" x2="412" y2="178" stroke="#151515" stroke-width="2"/>
         <g stroke="#1a1a1a" stroke-width="4" stroke-linecap="round">
           <line x1="412" y1="128" x2="412" y2="122"/><line x1="412" y1="164" x2="412" y2="170"/>
@@ -123,12 +140,13 @@
       </svg>
       <div class="words">
         <div class="tag">Middle East · Iran war</div>
-        <h2>Tanker blows up on a mine in Hormuz</h2>
-        <p>Iran's Revolutionary Guards claim another hit on shipping; a Tehran official names US AI data centres as targets</p>
+        <h2>Iran says another tanker blew up on a mine in Hormuz</h2>
+        <p>Guards claim the hit as the sea war grinds on; a Tehran official names US AI data centres as targets <span class="src">IRGC, CNN via Democracy Now</span></p>
       </div>
     </article>
 
     <article class="tile lead europe">
+      <div class="num">2</div>
       <svg viewBox="0 0 493 178" preserveAspectRatio="xMidYMid slice" aria-label="Russian missiles and drones over the Kyiv skyline, a shopping centre on fire">
         <defs>
           <linearGradient id="kvSky" x1="0" y1="0" x2="0" y2="1">
@@ -141,20 +159,15 @@
         </defs>
         <rect width="493" height="178" fill="url(#kvSky)"/>
         <g fill="#fff" opacity=".7"><circle cx="40" cy="20" r="1.2"/><circle cx="120" cy="38" r="1"/><circle cx="200" cy="14" r="1.3"/><circle cx="280" cy="30" r="1"/><circle cx="90" cy="60" r="1"/></g>
-        <text x="14" y="24" fill="#dfe6ff" font-family="Bahnschrift, Arial" font-weight="700" font-size="14" letter-spacing="3">KYIV</text>
-        <!-- incoming missiles -->
-        <line x1="493" y1="0" x2="352" y2="92" stroke="url(#trail)" stroke-width="3.5"/><circle cx="352" cy="92" r="3.5" fill="#fff"/>
-        <line x1="470" y1="0" x2="400" y2="54" stroke="url(#trail)" stroke-width="3"/><circle cx="400" cy="54" r="3" fill="#fff"/>
-        <!-- air-defence bursts -->
+        <text x="482" y="26" text-anchor="end" fill="#dfe6ff" font-family="Bahnschrift, Arial" font-weight="700" font-size="16" letter-spacing="3">KYIV</text>
+        <line x1="493" y1="20" x2="352" y2="92" stroke="url(#trail)" stroke-width="3.5"/><circle cx="352" cy="92" r="3.5" fill="#fff"/>
+        <line x1="440" y1="0" x2="400" y2="54" stroke="url(#trail)" stroke-width="3"/><circle cx="400" cy="54" r="3" fill="#fff"/>
         <circle cx="168" cy="44" r="16" fill="url(#flash)"/><circle cx="244" cy="66" r="11" fill="url(#flash)"/>
-        <!-- attack drones -->
         <g fill="#0b0b12">
           <path d="M120 70 l18 6 l-18 6 l4 -6 z"/><path d="M60 46 l16 5 l-16 5 l3 -5 z"/><path d="M300 40 l16 5 l-16 5 l3 -5 z"/>
         </g>
         <g fill="#ff3b30"><circle cx="122" cy="76" r="1.6"/><circle cx="62" cy="51" r="1.4"/><circle cx="302" cy="45" r="1.4"/></g>
-        <!-- smoke and fire over the stricken shopping centre -->
         <g fill="#35303a" opacity=".9"><circle cx="352" cy="112" r="20"/><circle cx="366" cy="92" r="17"/><circle cx="382" cy="76" r="15"/></g>
-        <!-- apartment blocks with lit windows -->
         <g fill="#141a30">
           <rect x="0" y="104" width="58" height="74"/><rect x="62" y="84" width="46" height="94"/>
           <rect x="420" y="96" width="44" height="82"/><rect x="466" y="118" width="27" height="60"/>
@@ -164,7 +177,6 @@
           <rect x="70" y="94" width="6" height="5"/><rect x="86" y="108" width="6" height="5"/><rect x="70" y="124" width="6" height="5"/><rect x="94" y="140" width="6" height="5"/>
           <rect x="428" y="106" width="6" height="5"/><rect x="444" y="120" width="6" height="5"/><rect x="428" y="136" width="6" height="5"/>
         </g>
-        <!-- a golden-domed church, the city's landmark shape -->
         <rect x="150" y="128" width="132" height="50" fill="#6fa6cf"/>
         <rect x="203" y="100" width="26" height="30" fill="#6fa6cf"/>
         <path d="M201 101 Q201 80 216 70 Q231 80 231 101 Z" fill="#e8b93a"/>
@@ -172,7 +184,6 @@
         <path d="M160 129 Q160 114 170 108 Q180 114 180 129 Z" fill="#e8b93a"/>
         <path d="M252 129 Q252 114 262 108 Q272 114 272 129 Z" fill="#e8b93a"/>
         <g fill="#2a4560"><rect x="166" y="142" width="8" height="16"/><rect x="196" y="142" width="8" height="16"/><rect x="228" y="142" width="8" height="16"/><rect x="258" y="142" width="8" height="16"/></g>
-        <!-- the shopping centre, roof ablaze -->
         <rect x="300" y="136" width="114" height="42" fill="#1b2036"/>
         <rect x="306" y="150" width="102" height="8" fill="#3a4a70"/>
         <path d="M322 136 q8 -26 16 -6 q6 -22 14 -2 q8 -30 18 -4 q6 -16 12 2 Z" fill="#ff7a1a"/>
@@ -180,188 +191,323 @@
       </svg>
       <div class="words">
         <div class="tag">Europe · War in Ukraine</div>
-        <h2>Russian missile hits Kyiv mall, 4 dead</h2>
-        <p>Strikes go on after a day that killed 24+ across Ukraine; Germany summons Russia's envoy over its damaged embassy</p>
-      </div>
-    </article>
-  </section>
-
-  <!-- ===================== second-rank stories ===================== -->
-  <section class="row three">
-
-    <article class="tile second planet">
-      <svg viewBox="0 0 325 134" preserveAspectRatio="xMidYMid slice" aria-label="A heated Earth and a thermometer above the 2 degree line">
-        <defs>
-          <linearGradient id="heat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe7a8"/><stop offset="1" stop-color="#ffb27a"/></linearGradient>
-        </defs>
-        <rect width="325" height="134" fill="url(#heat)"/>
-        <!-- the Earth, ringed by heat -->
-        <circle cx="86" cy="68" r="56" fill="none" stroke="#ff5a2a" stroke-width="9" opacity=".45"/>
-        <circle cx="86" cy="68" r="46" fill="#2f78b5"/>
-        <path d="M58 44 q14 -10 26 -2 q8 8 -2 16 q-10 4 -8 14 q2 10 -10 12 q-12 -4 -10 -18 q-6 -10 4 -22 Z" fill="#5aa35a"/>
-        <path d="M96 70 q14 -6 24 4 q4 12 -8 20 q-10 6 -14 -4 q-8 -8 -2 -20 Z" fill="#5aa35a"/>
-        <path d="M92 32 q10 -4 16 4 q-4 6 -14 4 Z" fill="#5aa35a"/>
-        <path d="M44 22 q6 -8 0 -16 M66 12 q6 -8 0 -16 M128 18 q6 -8 0 -16" stroke="#e2461d" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <!-- thermometer: the red column tops the 2 degree mark -->
-        <line x1="196" y1="34" x2="318" y2="34" stroke="#c81e1e" stroke-width="2.5" stroke-dasharray="7 5"/>
-        <line x1="196" y1="66" x2="300" y2="66" stroke="#7a6a58" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <rect x="204" y="10" width="26" height="100" rx="13" fill="#fff" stroke="#2d2d2d" stroke-width="2.5"/>
-        <rect x="210" y="24" width="14" height="92" rx="7" fill="#d62828"/>
-        <circle cx="217" cy="114" r="17" fill="#d62828" stroke="#2d2d2d" stroke-width="2.5"/>
-        <text x="242" y="29" fill="#c81e1e" font-family="Bahnschrift, Arial" font-weight="700" font-size="17">2.0 °C</text>
-        <text x="242" y="62" fill="#6b5a48" font-family="Bahnschrift, Arial" font-weight="600" font-size="13">1.5 °C</text>
-        <text x="242" y="98" fill="#2d2d2d" font-family="Bahnschrift, Arial" font-weight="700" font-size="14">NOV 2026</text>
-      </svg>
-      <div class="words">
-        <div class="tag">Planet · Climate</div>
-        <h2>Earth's first month above 2 °C of warming</h2>
-        <p>November averaged over 2 °C above pre-industrial, new data show; El Niño set to last into spring</p>
+        <h2>Russian missile hits a Kyiv shopping centre, killing 4</h2>
+        <p>Strikes go on after a day that killed 24+ across Ukraine; Germany summons Russia's envoy over its damaged embassy <span class="src">Reuters, AP</span></p>
       </div>
     </article>
 
-    <article class="tile second tech">
+    <article class="tile lead tech">
+      <div class="num">3</div>
       <svg viewBox="0 0 325 134" preserveAspectRatio="xMidYMid slice" aria-label="A cracked padlock wired to an AI chip, and a falling bitcoin">
         <rect width="325" height="134" fill="#111a2b"/>
         <g stroke="#2f8f8a" stroke-width="2" fill="none" opacity=".55">
           <path d="M0 30 H40 V12 H70"/><path d="M0 104 H30 V122 H60"/><path d="M140 10 V30 H160"/><path d="M150 124 V108 H170"/>
         </g>
-        <!-- AI chip feeding the attack -->
         <rect x="14" y="48" width="34" height="34" rx="4" fill="#2a3550" stroke="#7dd3c8" stroke-width="2"/>
         <text x="31" y="71" text-anchor="middle" fill="#7dd3c8" font-family="Bahnschrift, Arial" font-weight="700" font-size="15">AI</text>
         <path d="M48 65 H66" stroke="#7dd3c8" stroke-width="2.5"/>
-        <!-- the padlock, shackle sprung and body cracked -->
         <path d="M78 62 V44 A24 24 0 0 1 126 44 V50" stroke="#c9ced6" stroke-width="9" fill="none" stroke-linecap="round"/>
         <rect x="68" y="60" width="68" height="56" rx="8" fill="#d9a400"/>
         <polyline points="104,60 97,76 109,88 98,102 104,116" stroke="#111a2b" stroke-width="4" fill="none" stroke-linejoin="round"/>
         <circle cx="88" cy="84" r="6" fill="#6b5200"/><rect x="85.5" y="86" width="5" height="12" fill="#6b5200"/>
-        <!-- bitcoin, tumbling -->
         <g transform="rotate(-14 232 56)">
           <circle cx="232" cy="56" r="34" fill="#f7931a" stroke="#b9650a" stroke-width="3"/>
           <text x="232" y="71" text-anchor="middle" fill="#fff" font-family="Arial Black, Arial" font-weight="900" font-size="42">B</text>
           <g stroke="#fff" stroke-width="4"><line x1="226" y1="26" x2="226" y2="36"/><line x1="236" y1="26" x2="236" y2="36"/><line x1="226" y1="74" x2="226" y2="84"/><line x1="236" y1="74" x2="236" y2="84"/></g>
         </g>
         <path d="M286 20 V86 H298 L278 112 L258 86 H270 V20 Z" fill="#ef4444"/>
-        <text x="216" y="126" text-anchor="middle" fill="#ff6b6b" font-family="Bahnschrift, Arial" font-weight="700" font-size="22">−12%</text>
+        <text x="216" y="124" text-anchor="middle" fill="#ff6b6b" font-family="Bahnschrift, Arial" font-weight="700" font-size="22">−12%</text>
       </svg>
       <div class="words">
         <div class="tag">Tech · Markets</div>
-        <h2>AI code-breaking alarm sinks bitcoin</h2>
-        <p>NSA and tech giants urge an encryption upgrade after AI findings; bitcoin drops ~12% to a two-year low</p>
+        <h2>AI code-breaking alarm sends bitcoin to a two-year low</h2>
+        <p>The NSA and big tech firms urge an urgent encryption upgrade after AI findings; bitcoin drops about 12% <span class="src">AFP, Forbes, CoinDesk</span></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== second row ===================== -->
+  <section class="row four">
+
+    <article class="tile small planet">
+      <div class="num">4</div>
+      <svg viewBox="0 0 244 78" aria-label="A heated Earth and a thermometer past the 2 degree mark">
+        <rect width="244" height="78" fill="#ffe2a6"/>
+        <circle cx="52" cy="40" r="33" fill="none" stroke="#ff5a2a" stroke-width="6" opacity=".45"/>
+        <circle cx="52" cy="40" r="27" fill="#2f78b5"/>
+        <path d="M36 26 q8 -6 15 -1 q5 5 -1 9 q-6 2 -5 8 q1 6 -6 7 q-7 -2 -6 -10 q-3 -6 3 -13 Z" fill="#5aa35a"/>
+        <path d="M58 42 q8 -4 14 2 q2 7 -5 12 q-6 3 -8 -2 q-5 -5 -1 -12 Z" fill="#5aa35a"/>
+        <!-- horizontal thermometer: the red column runs past 2 °C -->
+        <rect x="98" y="32" width="128" height="16" rx="8" fill="#fff" stroke="#2d2d2d" stroke-width="2"/>
+        <circle cx="100" cy="40" r="12" fill="#d62828" stroke="#2d2d2d" stroke-width="2"/>
+        <rect x="100" y="36" width="114" height="8" rx="4" fill="#d62828"/>
+        <line x1="160" y1="24" x2="160" y2="56" stroke="#7a6a58" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <line x1="204" y1="20" x2="204" y2="60" stroke="#c81e1e" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <text x="160" y="70" text-anchor="middle" fill="#6b5a48" font-family="Bahnschrift, Arial" font-weight="600" font-size="11">1.5 °C</text>
+        <text x="204" y="72" text-anchor="middle" fill="#c81e1e" font-family="Bahnschrift, Arial" font-weight="700" font-size="13">2.0 °C</text>
+        <text x="122" y="20" fill="#2d2d2d" font-family="Bahnschrift, Arial" font-weight="700" font-size="11">NOVEMBER 2026</text>
+      </svg>
+      <div class="words">
+        <div class="tag">Planet · Climate</div>
+        <h2>First month above 2 °C; El Niño strongest on record</h2>
+        <p>November tops the line; WMO says El Niño lasts to March 2027 <span class="src">AFP, WMO</span></p>
       </div>
     </article>
 
-    <article class="tile second mideast">
-      <svg viewBox="0 0 325 134" preserveAspectRatio="xMidYMid slice" aria-label="Rain and floodwater swamping tents of displaced people in Gaza">
+    <article class="tile small mideast">
+      <div class="num">5</div>
+      <svg viewBox="0 0 325 104" preserveAspectRatio="xMidYMid slice" aria-label="Rain and floodwater swamping tents of displaced people in Gaza">
         <defs>
           <linearGradient id="gzSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f4954"/><stop offset="1" stop-color="#8a949c"/></linearGradient>
           <pattern id="rain" width="12" height="16" patternUnits="userSpaceOnUse"><line x1="10" y1="0" x2="5" y2="11" stroke="#d7e1e8" stroke-width="1.4" opacity=".7"/></pattern>
         </defs>
-        <rect width="325" height="134" fill="url(#gzSky)"/>
-        <g fill="#2c333b"><ellipse cx="60" cy="10" rx="70" ry="22"/><ellipse cx="190" cy="4" rx="90" ry="22"/><ellipse cx="300" cy="12" rx="60" ry="20"/></g>
-        <!-- a bomb-damaged building behind the camp -->
-        <path d="M232 92 V40 L246 34 L252 46 L262 30 L274 44 V92 Z" fill="#5c636c"/>
-        <g fill="#3e444c"><rect x="240" y="52" width="7" height="8"/><rect x="256" y="56" width="7" height="8"/><rect x="240" y="70" width="7" height="8"/></g>
-        <!-- tents, standing in the flood -->
+        <rect width="325" height="104" fill="url(#gzSky)"/>
+        <g fill="#2c333b"><ellipse cx="60" cy="0" rx="70" ry="18"/><ellipse cx="190" cy="-4" rx="90" ry="18"/><ellipse cx="300" cy="2" rx="60" ry="16"/></g>
+        <path d="M232 70 V22 L246 16 L252 28 L262 12 L274 26 V70 Z" fill="#5c636c"/>
         <g>
-          <path d="M4 112 L42 46 L80 112 Z" fill="#f1eadb"/><path d="M42 46 L80 112 H60 Z" fill="#cdc2a9"/><path d="M36 112 L42 88 L48 112 Z" fill="#6f6656"/>
-          <path d="M82 112 Q118 40 154 112 Z" fill="#f7f4ec"/><path d="M112 112 L118 86 L124 112 Z" fill="#6f6656"/>
-          <path d="M156 112 L190 52 L224 112 Z" fill="#e9dfc8"/><path d="M190 52 L224 112 H206 Z" fill="#c2b597"/>
-          <path d="M214 114 Q248 58 282 114 Z" fill="#f1eadb"/>
-          <path d="M276 112 L302 64 L328 112 Z" fill="#ebe2cd"/><path d="M302 64 L328 112 H314 Z" fill="#c9bea4"/>
+          <path d="M4 86 L42 24 L80 86 Z" fill="#f1eadb"/><path d="M42 24 L80 86 H60 Z" fill="#cdc2a9"/><path d="M36 86 L42 64 L48 86 Z" fill="#6f6656"/>
+          <path d="M82 86 Q118 18 154 86 Z" fill="#f7f4ec"/><path d="M112 86 L118 62 L124 86 Z" fill="#6f6656"/>
+          <path d="M156 86 L190 30 L224 86 Z" fill="#e9dfc8"/><path d="M190 30 L224 86 H206 Z" fill="#c2b597"/>
+          <path d="M214 88 Q248 36 282 88 Z" fill="#f1eadb"/>
+          <path d="M276 86 L302 42 L328 86 Z" fill="#ebe2cd"/><path d="M302 42 L328 86 H314 Z" fill="#c9bea4"/>
         </g>
-        <!-- floodwater over the camp, rising up the tent walls -->
-        <rect y="98" width="325" height="36" fill="#62757d" opacity=".9"/>
-        <path d="M6 110 q10 -4 20 0 t20 0 M96 120 q10 -4 20 0 t20 0 M190 114 q10 -4 20 0 t20 0 M262 126 q10 -4 20 0" stroke="#a9bcc3" stroke-width="2" fill="none"/>
-        <rect width="325" height="134" fill="url(#rain)" opacity=".8"/>
+        <rect y="72" width="325" height="32" fill="#62757d" opacity=".9"/>
+        <path d="M6 84 q10 -4 20 0 t20 0 M96 94 q10 -4 20 0 t20 0 M190 88 q10 -4 20 0 t20 0 M262 98 q10 -4 20 0" stroke="#a9bcc3" stroke-width="2" fill="none"/>
+        <rect width="325" height="104" fill="url(#rain)" opacity=".8"/>
       </svg>
       <div class="words">
         <div class="tag">Middle East · Gaza</div>
         <h2>Winter storm floods Gaza's tent camps</h2>
-        <p>More than 20,000 tents of displaced families swamped; a bomb-weakened building collapses</p>
+        <p>20,000+ tents of displaced families swamped; a bomb-weakened building falls <span class="src">Democracy Now</span></p>
+      </div>
+    </article>
+
+    <article class="tile small asia">
+      <div class="num">6</div>
+      <svg viewBox="0 0 244 78" aria-label="A parliament chamber growing from 543 to 850 seats">
+        <rect width="244" height="78" fill="#fdf0dc"/>
+        <g id="seats"></g>
+        <text x="236" y="30" text-anchor="end" fill="#6b4a12" font-family="Bahnschrift, Arial" font-weight="700" font-size="11">LOK SABHA SEATS</text>
+        <text x="236" y="52" text-anchor="end" fill="#2d2d2d" font-family="Bahnschrift, Arial" font-weight="700" font-size="20">543 → 850</text>
+        <text x="236" y="68" text-anchor="end" fill="#6b5a48" font-family="Bahnschrift, Arial" font-weight="600" font-size="10">max · 33% for women</text>
+      </svg>
+      <div class="words">
+        <div class="tag">Asia · India</div>
+        <h2>India's upper house votes to enlarge parliament</h2>
+        <p>Rajya Sabha passes the delimitation bills 177–65, above the two-thirds bar <span class="src">Asian Age</span></p>
+      </div>
+    </article>
+
+    <article class="tile small asia">
+      <div class="num">7</div>
+      <svg viewBox="0 0 244 78" aria-label="Scales of justice and a gavel">
+        <rect width="244" height="78" fill="#e8edf3"/>
+        <!-- scales of justice -->
+        <g stroke="#3b4252" stroke-width="2.5" fill="none">
+          <line x1="60" y1="12" x2="60" y2="66"/><line x1="44" y1="68" x2="76" y2="68"/><line x1="28" y1="20" x2="92" y2="20"/>
+          <line x1="28" y1="20" x2="20" y2="44"/><line x1="28" y1="20" x2="36" y2="44"/>
+          <line x1="92" y1="20" x2="84" y2="38"/><line x1="92" y1="20" x2="100" y2="38"/>
+        </g>
+        <path d="M17 44 Q28 54 39 44 Z" fill="#c9a227"/><path d="M81 38 Q92 48 103 38 Z" fill="#c9a227"/>
+        <circle cx="60" cy="12" r="4" fill="#c9a227"/>
+        <!-- gavel -->
+        <g transform="rotate(-30 150 40)">
+          <rect x="130" y="26" width="34" height="16" rx="3" fill="#7a4a24"/>
+          <rect x="145" y="42" width="5" height="30" fill="#8b5a2b"/>
+        </g>
+        <rect x="128" y="62" width="40" height="8" rx="2" fill="#5c3a1c"/>
+        <text x="236" y="44" text-anchor="end" fill="#1e2a44" font-family="Bahnschrift, Arial" font-weight="700" font-size="24">5 + 4</text>
+        <text x="236" y="64" text-anchor="end" fill="#b42318" font-family="Bahnschrift, Arial" font-weight="700" font-size="14">= 9 YEARS</text>
+      </svg>
+      <div class="words">
+        <div class="tag">Asia · South Korea</div>
+        <h2>Top court makes ex-first lady Kim's 5-year term final</h2>
+        <p>Kim Keon Hee's bribery sentence upheld; her total is 9 years <span class="src">Yonhap, JoongAng</span></p>
       </div>
     </article>
   </section>
 
-  <!-- ===================== short stories ===================== -->
-  <section class="row three">
+  <!-- ===================== third row ===================== -->
+  <section class="row four">
 
-    <article class="tile short usa">
-      <svg viewBox="0 0 118 178" preserveAspectRatio="xMidYMid slice" aria-label="An AI chip and a Senate witness microphone">
-        <rect width="118" height="178" fill="#e6edf2"/>
-        <g stroke="#3b3b3b" stroke-width="3">
-          <line x1="34" y1="22" x2="34" y2="30"/><line x1="50" y1="22" x2="50" y2="30"/><line x1="66" y1="22" x2="66" y2="30"/><line x1="82" y1="22" x2="82" y2="30"/>
-          <line x1="34" y1="94" x2="34" y2="102"/><line x1="50" y1="94" x2="50" y2="102"/><line x1="66" y1="94" x2="66" y2="102"/><line x1="82" y1="94" x2="82" y2="102"/>
-          <line x1="18" y1="40" x2="26" y2="40"/><line x1="18" y1="56" x2="26" y2="56"/><line x1="18" y1="72" x2="26" y2="72"/><line x1="18" y1="86" x2="26" y2="86"/>
-          <line x1="90" y1="40" x2="98" y2="40"/><line x1="90" y1="56" x2="98" y2="56"/><line x1="90" y1="72" x2="98" y2="72"/><line x1="90" y1="86" x2="98" y2="86"/>
+    <article class="tile small usa">
+      <div class="num">8</div>
+      <svg viewBox="0 0 244 78" aria-label="An AI chip and a Senate witness microphone">
+        <rect width="244" height="78" fill="#e6edf2"/>
+        <g stroke="#3b3b3b" stroke-width="2.5">
+          <line x1="34" y1="6" x2="34" y2="12"/><line x1="46" y1="6" x2="46" y2="12"/><line x1="58" y1="6" x2="58" y2="12"/><line x1="70" y1="6" x2="70" y2="12"/>
+          <line x1="34" y1="66" x2="34" y2="72"/><line x1="46" y1="66" x2="46" y2="72"/><line x1="58" y1="66" x2="58" y2="72"/><line x1="70" y1="66" x2="70" y2="72"/>
+          <line x1="16" y1="24" x2="22" y2="24"/><line x1="16" y1="39" x2="22" y2="39"/><line x1="16" y1="54" x2="22" y2="54"/>
+          <line x1="82" y1="24" x2="88" y2="24"/><line x1="82" y1="39" x2="88" y2="39"/><line x1="82" y1="54" x2="88" y2="54"/>
         </g>
-        <rect x="26" y="30" width="64" height="64" rx="5" fill="#2b2b2b"/>
-        <rect x="38" y="42" width="40" height="40" fill="#5f9e1c"/>
-        <text x="58" y="68" text-anchor="middle" fill="#fff" font-family="Bahnschrift, Arial" font-weight="700" font-size="16">GPU</text>
-        <!-- witness microphone and nameplate -->
-        <line x1="58" y1="148" x2="58" y2="124" stroke="#333" stroke-width="3"/>
-        <ellipse cx="58" cy="118" rx="7" ry="10" fill="#333"/>
-        <rect x="10" y="148" width="98" height="22" fill="#1d2b4c"/>
-        <text x="59" y="163" text-anchor="middle" fill="#fff" font-family="Bahnschrift, Arial" font-weight="700" font-size="11" letter-spacing="1">U.S. SENATE</text>
+        <rect x="22" y="12" width="60" height="54" rx="5" fill="#2b2b2b"/>
+        <rect x="32" y="22" width="40" height="34" fill="#5f9e1c"/>
+        <text x="52" y="44" text-anchor="middle" fill="#fff" font-family="Bahnschrift, Arial" font-weight="700" font-size="13">GPU</text>
+        <path d="M96 39 H118" stroke="#b42318" stroke-width="3" stroke-dasharray="4 3"/><path d="M118 33 L128 39 L118 45 Z" fill="#b42318"/>
+        <text x="136" y="44" fill="#b42318" font-family="Bahnschrift, Arial" font-weight="700" font-size="14">CHINA?</text>
+        <line x1="210" y1="56" x2="210" y2="36" stroke="#333" stroke-width="3"/>
+        <ellipse cx="210" cy="30" rx="6" ry="9" fill="#333"/>
+        <rect x="150" y="58" width="88" height="16" fill="#1d2b4c"/>
+        <text x="194" y="70" text-anchor="middle" fill="#fff" font-family="Bahnschrift, Arial" font-weight="700" font-size="10" letter-spacing="1">U.S. SENATE</text>
       </svg>
       <div class="words">
         <div class="tag">USA · Tech</div>
-        <h2>Nvidia's Huang grilled by senators</h2>
-        <p>First public hearing, over AI chips diverted to China and a Megaspeed tie</p>
+        <h2>Nvidia's Huang grilled by senators over AI chips</h2>
+        <p>First public hearing, on chips diverted to China and a Megaspeed tie <span class="src">Reuters</span></p>
       </div>
     </article>
 
-    <article class="tile short americas">
-      <svg viewBox="0 0 118 178" preserveAspectRatio="xMidYMid slice" aria-label="The flags of El Salvador and Haiti and a power pylon">
-        <rect width="118" height="178" fill="#eef3ea"/>
-        <!-- El Salvador's flag -->
-        <rect x="14" y="16" width="56" height="12" fill="#0f47af"/><rect x="14" y="28" width="56" height="12" fill="#fff"/><rect x="14" y="40" width="56" height="12" fill="#0f47af"/>
-        <rect x="14" y="16" width="56" height="36" fill="none" stroke="#555" stroke-width="1"/>
-        <path d="M74 44 H92 V36 L106 50 L92 64 V56 H74 Z" fill="#15803d"/>
-        <!-- Haiti's flag -->
-        <rect x="44" y="72" width="60" height="18" fill="#00209f"/><rect x="44" y="90" width="60" height="18" fill="#d21034"/>
-        <rect x="44" y="72" width="60" height="36" fill="none" stroke="#555" stroke-width="1"/>
-        <!-- a power pylon, the plant the troops seized -->
-        <g stroke="#3d3d3d" stroke-width="2.5" fill="none">
-          <path d="M22 170 L34 116 L46 170"/><path d="M27 146 H41 M24 160 H44 M30 132 H38"/>
-          <path d="M16 122 H52 M20 130 H48"/><path d="M28 146 L40 160 M40 146 L28 160"/>
+    <article class="tile small americas">
+      <div class="num">9</div>
+      <svg viewBox="0 0 244 78" aria-label="The flags of El Salvador and Haiti and a power pylon">
+        <rect width="244" height="78" fill="#eef3ea"/>
+        <rect x="16" y="18" width="62" height="14" fill="#0f47af"/><rect x="16" y="32" width="62" height="14" fill="#fff"/><rect x="16" y="46" width="62" height="14" fill="#0f47af"/>
+        <rect x="16" y="18" width="62" height="42" fill="none" stroke="#555" stroke-width="1"/>
+        <path d="M86 34 H104 V26 L120 39 L104 52 V44 H86 Z" fill="#15803d"/>
+        <rect x="128" y="18" width="62" height="21" fill="#00209f"/><rect x="128" y="39" width="62" height="21" fill="#d21034"/>
+        <rect x="128" y="18" width="62" height="42" fill="none" stroke="#555" stroke-width="1"/>
+        <g stroke="#3d3d3d" stroke-width="2" fill="none">
+          <path d="M206 72 L216 20 L226 72"/><path d="M210 52 H222 M208 62 H224 M212 40 H220"/>
+          <path d="M200 26 H232 M203 33 H229"/><path d="M209 52 L223 62 M223 52 L209 62"/>
         </g>
-        <path d="M52 122 Q80 130 110 122" stroke="#777" stroke-width="1.5" fill="none"/>
       </svg>
       <div class="words">
         <div class="tag">Americas · Haiti</div>
-        <h2>Salvadoran troops take on Haiti's gangs</h2>
-        <p>Bukele says they seized a power plant and coast-guard base in Carrefour</p>
+        <h2>Salvadoran troops join Haiti's fight with gangs</h2>
+        <p>Bukele says they took a power plant and coast-guard base in Carrefour <span class="src">Reuters</span></p>
       </div>
     </article>
 
-    <article class="tile short asia">
-      <svg viewBox="0 0 118 178" preserveAspectRatio="xMidYMid slice" aria-label="Himalayan peaks above floodwater and memorial candles">
-        <rect width="118" height="178" fill="#dfe9f2"/>
-        <path d="M0 110 L30 46 L46 72 L68 24 L96 80 L108 64 L118 78 V110 Z" fill="#6b7f95"/>
-        <path d="M22 62 L30 46 L38 60 L33 57 Z M60 40 L68 24 L78 44 L70 40 Z" fill="#fff"/>
-        <rect y="104" width="118" height="74" fill="#7a6a52"/>
-        <path d="M0 112 q14 -6 28 0 t28 0 t28 0 t34 0" stroke="#a79474" stroke-width="3" fill="none"/>
-        <!-- memorial candles -->
+    <article class="tile small asia">
+      <div class="num">10</div>
+      <svg viewBox="0 0 244 78" aria-label="Himalayan peaks above floodwater and memorial candles">
+        <rect width="244" height="78" fill="#dfe9f2"/>
+        <path d="M0 52 L34 14 L52 32 L80 4 L112 40 L132 26 L160 48 L190 18 L218 44 L244 30 V56 H0 Z" fill="#6b7f95"/>
+        <path d="M26 23 L34 14 L42 22 L36 21 Z M72 14 L80 4 L90 16 L82 14 Z M182 27 L190 18 L198 28 L191 26 Z" fill="#fff"/>
+        <rect y="52" width="244" height="26" fill="#7a6a52"/>
+        <path d="M0 58 q14 -5 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" stroke="#a79474" stroke-width="2.5" fill="none"/>
         <g>
-          <rect x="22" y="142" width="12" height="24" fill="#f5efe0"/><path d="M28 132 q5 6 0 10 q-5 -4 0 -10 Z" fill="#ffb020"/>
-          <rect x="52" y="136" width="12" height="30" fill="#f5efe0"/><path d="M58 126 q5 6 0 10 q-5 -4 0 -10 Z" fill="#ffb020"/>
-          <rect x="82" y="144" width="12" height="22" fill="#f5efe0"/><path d="M88 134 q5 6 0 10 q-5 -4 0 -10 Z" fill="#ffb020"/>
+          <rect x="150" y="62" width="9" height="14" fill="#f5efe0"/><path d="M154.5 54 q4 4 0 7 q-4 -3 0 -7 Z" fill="#ffb020"/>
+          <rect x="168" y="58" width="9" height="18" fill="#f5efe0"/><path d="M172.5 50 q4 4 0 7 q-4 -3 0 -7 Z" fill="#ffb020"/>
+          <rect x="186" y="63" width="9" height="13" fill="#f5efe0"/><path d="M190.5 55 q4 4 0 7 q-4 -3 0 -7 Z" fill="#ffb020"/>
         </g>
+        <text x="16" y="72" fill="#fff" font-family="Bahnschrift, Arial" font-weight="700" font-size="17">3,915</text>
       </svg>
       <div class="words">
         <div class="tag">Asia · Nepal</div>
         <h2>Nepal declares 3,915 flood-missing dead</h2>
-        <p>The people lost since the August floods are now counted among the dead</p>
+        <p>Those lost in August's floods are now counted among the dead <span class="src">Morning Star</span></p>
+      </div>
+    </article>
+
+    <article class="tile small space">
+      <div class="num">11</div>
+      <svg viewBox="0 0 244 78" aria-label="The Europa Clipper spacecraft swinging past Earth">
+        <rect width="244" height="78" fill="#0c1222"/>
+        <g fill="#fff" opacity=".75"><circle cx="20" cy="10" r="1"/><circle cx="90" cy="16" r="1"/><circle cx="150" cy="8" r="1.2"/><circle cx="230" cy="20" r="1"/><circle cx="200" cy="66" r="1"/></g>
+        <circle cx="36" cy="96" r="62" fill="#2f78b5"/>
+        <path d="M6 50 q16 -10 30 -2 q10 8 0 16 q-12 4 -10 14 L-4 80 Z" fill="#5aa35a"/>
+        <path d="M60 40 q12 4 16 16 q-8 6 -16 0 Z" fill="#c9a66b"/>
+        <path d="M30 22 Q120 -6 236 40" stroke="#f2b84b" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+        <g transform="translate(150 22) rotate(12)">
+          <rect x="-46" y="-5" width="38" height="10" fill="#27407a" stroke="#8fa8d8" stroke-width="1"/>
+          <rect x="8" y="-5" width="38" height="10" fill="#27407a" stroke="#8fa8d8" stroke-width="1"/>
+          <rect x="-8" y="-7" width="16" height="14" fill="#d8d8d8"/>
+          <circle cx="0" cy="-10" r="6" fill="#efefef"/>
+        </g>
+        <text x="236" y="70" text-anchor="end" fill="#f2b84b" font-family="Bahnschrift, Arial" font-weight="700" font-size="11">20:14 UTC · ~3,140 km up</text>
+      </svg>
+      <div class="words">
+        <div class="tag">Space · NASA</div>
+        <h2>Europa Clipper swings past Earth toward Jupiter</h2>
+        <p>A gravity assist over the Atlantic; arrival at Jupiter in 2030 <span class="src">NASA</span></p>
       </div>
     </article>
   </section>
 
-  <footer class="also">
-    <b>ALSO</b>
-    <span>US shutdown looms after 11 Dec</span><i>●</i>
-    <span>Trump calls Nobel chair's ouster "political"</span><i>●</i>
-    <span>Kim Jong Un ends China state visit</span>
-  </footer>
+  <!-- ===================== map and the rest of the day ===================== -->
+  <section class="bottom">
+    <div class="box map">
+      <h3>WHERE IT HAPPENED · STORIES 1–11</h3>
+      <svg viewBox="0 8 360 132" aria-label="World map with the eleven stories pinned">
+        <rect x="0" y="8" width="360" height="132" fill="#dbe7ef"/>
+        <g fill="#c9bfa8">
+          <!-- North America and Greenland -->
+          <polygon points="15,27 20,20 40,20 60,18 85,16 100,20 118,30 125,40 114,46 104,55 99,65 90,61 83,64 83,70 90,74 96,80 102,82 94,77 85,75 75,70 68,62 62,57 56,50 56,42 45,32 30,30 15,30"/>
+          <polygon points="130,8 160,8 160,20 135,30 125,22"/>
+          <!-- South America -->
+          <polygon points="100,82 120,80 130,90 145,95 140,112 132,118 122,128 115,145 108,140 105,130 109,108 99,95"/>
+          <!-- Europe and Asia -->
+          <polygon points="171,53 171,47 178,42 175,32 185,28 195,20 210,19 225,22 240,20 260,17 280,13 300,17 320,18 340,20 360,22 355,28 340,30 336,39 322,38 320,45 310,48 307,52 302,50 301,59 297,66 290,70 288,78 284,88 280,84 278,74 274,73 270,68 260,75 257,82 253,70 247,66 237,65 236,63 230,60 228,60 235,68 238,68 232,74 224,77 220,70 215,62 214,58 216,54 208,53 206,50 202,53 198,50 194,49 188,46 183,47 180,51 175,54"/>
+          <!-- Africa -->
+          <polygon points="163,69 170,55 190,53 200,58 212,59 215,62 223,78 231,78 220,95 220,105 215,115 200,125 195,117 192,105 189,91 188,86 172,86 165,80 163,75"/>
+          <!-- Australia and islands -->
+          <polygon points="294,112 302,108 310,102 317,102 322,101 326,109 333,116 330,127 320,128 315,124 304,123 295,124"/>
+          <ellipse cx="178" cy="36" rx="2.5" ry="4"/><ellipse cx="318" cy="54" rx="2" ry="6" transform="rotate(30 318 54)"/>
+          <ellipse cx="290" cy="97" rx="6" ry="2"/><ellipse cx="301" cy="93" rx="4" ry="3"/><ellipse cx="318" cy="95" rx="6" ry="3"/>
+          <ellipse cx="227" cy="109" rx="2" ry="5"/><ellipse cx="354" cy="131" rx="2" ry="5"/>
+        </g>
+        <g id="pins" font-family="Bahnschrift, Arial" font-weight="700" font-size="6.5" text-anchor="middle"></g>
+      </svg>
+    </div>
+    <div class="box also">
+      <h3>ALSO ON THURSDAY 3 DECEMBER</h3>
+      <ul>
+        <li><b>12</b>US: federal shutdown looms after 11 Dec</li>
+        <li><b>13</b>Trump: Nobel chair's ouster is "political"</li>
+        <li><b>14</b>Kim Jong Un wraps up first state visit to China</li>
+        <li><b>15</b>Houthi missile debris hits Riyadh tower, 4 hurt</li>
+        <li><b>16</b>Malaysia: ex-PM Muhyiddin cleared of sedition</li>
+        <li><b>17</b>Nigeria: gunmen kill dozens in Niger State raids</li>
+        <li><b>18</b>Kenya: Gachagua accuses Ruto of 2027 rigging plot</li>
+        <li><b>19</b>Israel: six MPs quit Bennett's party for Eisenkot</li>
+        <li><b>20</b>Hong Kong logs its hottest December day</li>
+        <li><b>21</b>N. Ireland nurses start industrial action on pay</li>
+        <li><b>22</b>Mexico City curbs car use under a smog alert</li>
+        <li><b>23</b>Brazil signs airline rescue of up to R$3bn</li>
+      </ul>
+      <div class="note">Every story here happened, or was first reported, on Thursday 3 December 2026. Drawn illustrations, not photographs. Sources as reported by Reuters, AP, AFP, NASA, WMO, Yonhap, The Star, Morning Star, Democracy Now.</div>
+    </div>
+  </section>
 </main>
+
+<script>
+  // Seats of the enlarged lower house: an arc of dots, the first 543 in grey, the rest in saffron.
+  (function drawSeats() {
+    const g = document.getElementById('seats');
+    const rows = [16, 22, 28, 34, 40, 46, 52, 58];
+    const centre = { x: 64, y: 72 };
+    let made = 0;
+    const total = rows.reduce((sum, r) => sum + Math.round(r * 0.6), 0);
+    for (const radius of rows) {
+      const count = Math.round(radius * 0.6);
+      for (let i = 0; i < count; i++) {
+        const angle = Math.PI - (Math.PI * (i + 0.5)) / count;
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', (centre.x + radius * Math.cos(angle)).toFixed(1));
+        dot.setAttribute('cy', (centre.y - radius * Math.sin(angle)).toFixed(1));
+        dot.setAttribute('r', '2');
+        dot.setAttribute('fill', made < total * (543 / 850) ? '#7d8796' : '#f08a24');
+        g.appendChild(dot);
+        made++;
+      }
+    }
+  })();
+
+  // Numbered pins on the map, in equirectangular map units (x = longitude + 180, y = 90 - latitude).
+  (function drawPins() {
+    const places = [
+      [1, 56.5, 26.5], [2, 30.5, 50.5], [3, -77, 39], [4, -120, 0], [5, 34.4, 31.5], [6, 77.2, 28.6],
+      [7, 127, 37.5], [8, -82, 43], [9, -72.3, 18.5], [10, 85.3, 27.7], [11, -25, 5],
+    ];
+    const g = document.getElementById('pins');
+    for (const [n, lon, lat] of places) {
+      const x = lon + 180, y = 90 - lat;
+      g.insertAdjacentHTML('beforeend',
+        `<circle cx="${x}" cy="${y}" r="5" fill="#b42318" stroke="#fff" stroke-width="1"/>` +
+        `<text x="${x}" y="${y + 2.3}" fill="#fff">${n}</text>`);
+    }
+  })();
+</script>
 </body>
 </html>
