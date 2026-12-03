@@ -15,7 +15,7 @@
   .page {
     width: 1024px; height: 1024px; padding: 12px;
     display: grid; gap: 8px;
-    grid-template-rows: 94px 60px 262px 192px 192px 150px;
+    grid-template-rows: 90px 56px 256px 188px 188px 182px;
   }
 
   /* ---- masthead ---- */
@@ -24,14 +24,14 @@
     display: flex; flex-direction: column; justify-content: center; align-items: center;
   }
   .masthead .kicker { font: 700 14px "Bahnschrift", "Arial Narrow", sans-serif; letter-spacing: 5px; color: #f2b84b; white-space: nowrap; }
-  .masthead .date { font: 700 56px/1 Georgia, "Times New Roman", serif; letter-spacing: -1px; margin-top: 5px; white-space: nowrap; }
+  .masthead .date { font: 700 54px/1 Georgia, "Times New Roman", serif; letter-spacing: -1px; margin-top: 4px; white-space: nowrap; }
 
   /* ---- the day in numbers ---- */
   .numbers { display: grid; grid-template-columns: repeat(6, 1fr); background: #fffdf8; border: 1px solid #d9d0bd; }
   .numbers div { padding: 5px 9px 0; border-left: 1px solid #e4dccb; }
   .numbers div:first-child { border-left: none; }
-  .numbers b { display: block; font: 700 25px/1 "Bahnschrift", "Arial Narrow", sans-serif; color: #b42318; }
-  .numbers span { display: block; font-size: 11px; line-height: 1.2; color: #3c4150; margin-top: 3px; }
+  .numbers b { display: block; font: 700 23px/1 "Bahnschrift", "Arial Narrow", sans-serif; color: #b42318; }
+  .numbers span { display: block; font-size: 10.8px; line-height: 1.18; color: #3c4150; margin-top: 2px; }
 
   /* ---- story tiles ---- */
   .row { display: grid; gap: 8px; }
@@ -46,7 +46,14 @@
     background: #121826; color: #fff; border: 2px solid #fff;
     font: 700 12px/18px "Bahnschrift", Arial, sans-serif; text-align: center;
   }
-  .tag { font: 700 10.5px "Bahnschrift", "Arial Narrow", sans-serif; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; }
+  .tag { font: 700 10.5px "Bahnschrift", "Arial Narrow", sans-serif; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+
+  /* how sure the story is: the authority's own word, several outlets, one outlet, or one side's claim */
+  .sure { font: 700 8.5px/1 "Bahnschrift", Arial, sans-serif; letter-spacing: 1px; padding: 2px 4px; border-radius: 2px; color: #fff; }
+  .sure.official { background: #1d4ed8; }
+  .sure.confirmed { background: #15803d; }
+  .sure.reported { background: #b7791f; }
+  .sure.claim { background: #b42318; }
   .tile h2 { font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-stretch: condensed; font-weight: 700; line-height: 1.04; margin-top: 1px; }
   .tile p { color: #3c4150; margin-top: 3px; line-height: 1.22; }
   .src { color: #8a8273; font-style: italic; white-space: nowrap; }
@@ -74,16 +81,20 @@
   .box h3 { font: 700 11px "Bahnschrift", "Arial Narrow", sans-serif; letter-spacing: 2.5px; color: #121826; }
   .map svg { display: block; width: 318px; height: 117px; margin-top: 2px; }
   .also ul { list-style: none; columns: 2; column-gap: 16px; margin-top: 3px; }
-  .also li { font-size: 11.2px; line-height: 1.27; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .also li { font-size: 11px; line-height: 1.24; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .also li b { color: #b42318; font-family: "Bahnschrift", Arial, sans-serif; margin-right: 3px; }
-  .also .note { font-size: 9.3px; color: #6b6456; margin-top: 3px; line-height: 1.2; border-top: 1px solid #e4dccb; padding-top: 2px; }
+  .datecheck { margin-top: 3px; font-size: 10px; line-height: 1.25; color: #3c4150; background: #f6efe0; padding: 2px 5px; }
+  .datecheck b { color: #b42318; font-family: "Bahnschrift", Arial, sans-serif; letter-spacing: 1px; }
+  .also .note { font-size: 9.2px; color: #6b6456; margin-top: 2px; line-height: 1.2; }
+  .key { margin-top: 4px; font-size: 9.6px; line-height: 1.5; color: #3c4150; }
+  .key .sure { margin-right: 2px; }
 </style>
 </head>
 <body>
 <main class="page">
 
   <header class="masthead">
-    <div class="kicker">THE WORLD'S NEWS OF ONE DAY · IN ONE PICTURE</div>
+    <div class="kicker">THE WORLD'S NEWS OF ONE DAY · 27 STORIES · IN ONE PICTURE</div>
     <div class="date">Thursday 3 December 2026</div>
   </header>
 
@@ -139,7 +150,7 @@
         <circle cx="412" cy="146" r="15" fill="#262626"/><circle cx="406" cy="140" r="4" fill="#5b5b5b"/>
       </svg>
       <div class="words">
-        <div class="tag">Middle East · Iran war</div>
+        <div class="tag"><span>Middle East · Iran war</span><span class="sure claim">CLAIM</span></div>
         <h2>Iran says another tanker blew up on a mine in Hormuz</h2>
         <p>Guards claim the hit as the sea war grinds on; a Tehran official names US AI data centres as targets <span class="src">IRGC, CNN via Democracy Now</span></p>
       </div>
@@ -190,7 +201,7 @@
         <path d="M332 136 q6 -14 12 -2 q6 -16 12 0 q6 -12 10 2 Z" fill="#ffd84a"/>
       </svg>
       <div class="words">
-        <div class="tag">Europe · War in Ukraine</div>
+        <div class="tag"><span>Europe · War in Ukraine</span><span class="sure confirmed">CONFIRMED</span></div>
         <h2>Russian missile hits a Kyiv shopping centre, killing 4</h2>
         <p>Strikes go on after a day that killed 24+ across Ukraine; Germany summons Russia's envoy over its damaged embassy <span class="src">Reuters, AP</span></p>
       </div>
@@ -219,7 +230,7 @@
         <text x="216" y="124" text-anchor="middle" fill="#ff6b6b" font-family="Bahnschrift, Arial" font-weight="700" font-size="22">−12%</text>
       </svg>
       <div class="words">
-        <div class="tag">Tech · Markets</div>
+        <div class="tag"><span>Tech · Markets</span><span class="sure official">OFFICIAL</span></div>
         <h2>AI code-breaking alarm sends bitcoin to a two-year low</h2>
         <p>The NSA and big tech firms urge an urgent encryption upgrade after AI findings; bitcoin drops about 12% <span class="src">AFP, Forbes, CoinDesk</span></p>
       </div>
@@ -245,10 +256,10 @@
         <line x1="204" y1="20" x2="204" y2="60" stroke="#c81e1e" stroke-width="2.5" stroke-dasharray="5 3"/>
         <text x="160" y="70" text-anchor="middle" fill="#6b5a48" font-family="Bahnschrift, Arial" font-weight="600" font-size="11">1.5 °C</text>
         <text x="204" y="72" text-anchor="middle" fill="#c81e1e" font-family="Bahnschrift, Arial" font-weight="700" font-size="13">2.0 °C</text>
-        <text x="122" y="20" fill="#2d2d2d" font-family="Bahnschrift, Arial" font-weight="700" font-size="11">NOVEMBER 2026</text>
+        <text x="96" y="16" fill="#2d2d2d" font-family="Bahnschrift, Arial" font-weight="700" font-size="12">NOVEMBER 2026</text>
       </svg>
       <div class="words">
-        <div class="tag">Planet · Climate</div>
+        <div class="tag"><span>Planet · Climate</span><span class="sure official">OFFICIAL</span></div>
         <h2>First month above 2 °C; El Niño strongest on record</h2>
         <p>November tops the line; WMO says El Niño lasts to March 2027 <span class="src">AFP, WMO</span></p>
       </div>
@@ -276,7 +287,7 @@
         <rect width="325" height="104" fill="url(#rain)" opacity=".8"/>
       </svg>
       <div class="words">
-        <div class="tag">Middle East · Gaza</div>
+        <div class="tag"><span>Middle East · Gaza</span><span class="sure reported">REPORTED</span></div>
         <h2>Winter storm floods Gaza's tent camps</h2>
         <p>20,000+ tents of displaced families swamped; a bomb-weakened building falls <span class="src">Democracy Now</span></p>
       </div>
@@ -292,7 +303,7 @@
         <text x="236" y="68" text-anchor="end" fill="#6b5a48" font-family="Bahnschrift, Arial" font-weight="600" font-size="10">max · 33% for women</text>
       </svg>
       <div class="words">
-        <div class="tag">Asia · India</div>
+        <div class="tag"><span>Asia · India</span><span class="sure official">OFFICIAL</span></div>
         <h2>India's upper house votes to enlarge parliament</h2>
         <p>Rajya Sabha passes the delimitation bills 177–65, above the two-thirds bar <span class="src">Asian Age</span></p>
       </div>
@@ -320,7 +331,7 @@
         <text x="236" y="64" text-anchor="end" fill="#b42318" font-family="Bahnschrift, Arial" font-weight="700" font-size="14">= 9 YEARS</text>
       </svg>
       <div class="words">
-        <div class="tag">Asia · South Korea</div>
+        <div class="tag"><span>Asia · South Korea</span><span class="sure official">OFFICIAL</span></div>
         <h2>Top court makes ex-first lady Kim's 5-year term final</h2>
         <p>Kim Keon Hee's bribery sentence upheld; her total is 9 years <span class="src">Yonhap, JoongAng</span></p>
       </div>
@@ -351,7 +362,7 @@
         <text x="194" y="70" text-anchor="middle" fill="#fff" font-family="Bahnschrift, Arial" font-weight="700" font-size="10" letter-spacing="1">U.S. SENATE</text>
       </svg>
       <div class="words">
-        <div class="tag">USA · Tech</div>
+        <div class="tag"><span>USA · Tech</span><span class="sure confirmed">CONFIRMED</span></div>
         <h2>Nvidia's Huang grilled by senators over AI chips</h2>
         <p>First public hearing, on chips diverted to China and a Megaspeed tie <span class="src">Reuters</span></p>
       </div>
@@ -372,7 +383,7 @@
         </g>
       </svg>
       <div class="words">
-        <div class="tag">Americas · Haiti</div>
+        <div class="tag"><span>Americas · Haiti</span><span class="sure reported">REPORTED</span></div>
         <h2>Salvadoran troops join Haiti's fight with gangs</h2>
         <p>Bukele says they took a power plant and coast-guard base in Carrefour <span class="src">Reuters</span></p>
       </div>
@@ -394,7 +405,7 @@
         <text x="16" y="72" fill="#fff" font-family="Bahnschrift, Arial" font-weight="700" font-size="17">3,915</text>
       </svg>
       <div class="words">
-        <div class="tag">Asia · Nepal</div>
+        <div class="tag"><span>Asia · Nepal</span><span class="sure official">OFFICIAL</span></div>
         <h2>Nepal declares 3,915 flood-missing dead</h2>
         <p>Those lost in August's floods are now counted among the dead <span class="src">Morning Star</span></p>
       </div>
@@ -418,7 +429,7 @@
         <text x="236" y="70" text-anchor="end" fill="#f2b84b" font-family="Bahnschrift, Arial" font-weight="700" font-size="11">20:14 UTC · ~3,140 km up</text>
       </svg>
       <div class="words">
-        <div class="tag">Space · NASA</div>
+        <div class="tag"><span>Space · NASA</span><span class="sure official">OFFICIAL</span></div>
         <h2>Europa Clipper swings past Earth toward Jupiter</h2>
         <p>A gravity assist over the Atlantic; arrival at Jupiter in 2030 <span class="src">NASA</span></p>
       </div>
@@ -449,6 +460,12 @@
         </g>
         <g id="pins" font-family="Bahnschrift, Arial" font-weight="700" font-size="6.5" text-anchor="middle"></g>
       </svg>
+      <div class="key">
+        <span class="sure official">OFFICIAL</span> the authority's own word &nbsp;
+        <span class="sure confirmed">CONFIRMED</span> 2+ major outlets<br>
+        <span class="sure reported">REPORTED</span> one outlet &nbsp;
+        <span class="sure claim">CLAIM</span> one side's word, unverified
+      </div>
     </div>
     <div class="box also">
       <h3>ALSO ON THURSDAY 3 DECEMBER</h3>
@@ -465,8 +482,13 @@
         <li><b>21</b>N. Ireland nurses start industrial action on pay</li>
         <li><b>22</b>Mexico City curbs car use under a smog alert</li>
         <li><b>23</b>Brazil signs airline rescue of up to R$3bn</li>
+        <li><b>24</b>China moves US scholar Min Zin to criminal detention</li>
+        <li><b>25</b>Japan to field hypersonic glide missiles in Hokkaido</li>
+        <li><b>26</b>Four Syrian troops killed at a Saudi naval camp</li>
+        <li><b>27</b>UAE's Lana Nusseibeh bids to lead the UN</li>
       </ul>
-      <div class="note">Every story here happened, or was first reported, on Thursday 3 December 2026. Drawn illustrations, not photographs. Sources as reported by Reuters, AP, AFP, NASA, WMO, Yonhap, The Star, Morning Star, Democracy Now.</div>
+      <div class="datecheck"><b>DATE CHECK · LEFT OUT, NOT 3 DEC:</b> Buffett's death · Mauritania shipwreck · Kim's Beijing arrival (all 1 Dec)</div>
+      <div class="note">All 27 stories happened or were first reported on 3 Dec 2026 · drawn, not photographs · Reuters, AP, AFP, NASA, WMO, UN News, Yonhap</div>
     </div>
   </section>
 </main>
