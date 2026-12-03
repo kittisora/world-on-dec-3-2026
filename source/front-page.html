@@ -74,14 +74,15 @@
   .americas{ --accent: #15803d; }
   .asia    { --accent: #a16207; }
   .space   { --accent: #334155; }
+  .africa  { --accent: #9a3412; }
 
   /* ---- map and "also" list ---- */
-  .bottom { display: grid; grid-template-columns: 336px 1fr; gap: 8px; }
+  .bottom { display: grid; grid-template-columns: 306px 1fr; gap: 8px; }
   .box { background: #fffdf8; border-top: 5px solid #121826; padding: 4px 9px 0; overflow: hidden; }
   .box h3 { font: 700 11px "Bahnschrift", "Arial Narrow", sans-serif; letter-spacing: 2.5px; color: #121826; }
-  .map svg { display: block; width: 318px; height: 117px; margin-top: 2px; }
-  .also ul { list-style: none; columns: 2; column-gap: 16px; margin-top: 3px; }
-  .also li { font-size: 11px; line-height: 1.24; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .map svg { display: block; width: 288px; height: 106px; margin-top: 2px; }
+  .also ul { list-style: none; columns: 3; column-gap: 12px; margin-top: 3px; }
+  .also li { font-size: 10.4px; line-height: 1.22; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .also li b { color: #b42318; font-family: "Bahnschrift", Arial, sans-serif; margin-right: 3px; }
   .datecheck { margin-top: 3px; font-size: 10px; line-height: 1.25; color: #3c4150; background: #f6efe0; padding: 2px 5px; }
   .datecheck b { color: #b42318; font-family: "Bahnschrift", Arial, sans-serif; letter-spacing: 1px; }
@@ -94,12 +95,12 @@
 <main class="page">
 
   <header class="masthead">
-    <div class="kicker">THE WORLD'S NEWS OF ONE DAY · 27 STORIES · IN ONE PICTURE</div>
+    <div class="kicker">THE WORLD'S NEWS OF ONE DAY · 36 STORIES · 5 CONTINENTS · IN ONE PICTURE</div>
     <div class="date">Thursday 3 December 2026</div>
   </header>
 
   <section class="numbers">
-    <div><b>4 dead</b><span>as a Russian missile hits a Kyiv shopping centre</span></div>
+    <div><b>4 dead</b><span>and 26 hurt as a Russian missile hits a Kyiv mall</span></div>
     <div><b>2 °C+</b><span>November: first month this far above pre-industrial</span></div>
     <div><b>−12%</b><span>bitcoin's plunge to a two-year low on an AI warning</span></div>
     <div><b>20,000+</b><span>tents of displaced Gazans flooded by a storm</span></div>
@@ -341,30 +342,28 @@
   <!-- ===================== third row ===================== -->
   <section class="row four">
 
-    <article class="tile small usa">
+    <article class="tile small africa">
       <div class="num">8</div>
-      <svg viewBox="0 0 244 78" aria-label="An AI chip and a Senate witness microphone">
-        <rect width="244" height="78" fill="#e6edf2"/>
-        <g stroke="#3b3b3b" stroke-width="2.5">
-          <line x1="34" y1="6" x2="34" y2="12"/><line x1="46" y1="6" x2="46" y2="12"/><line x1="58" y1="6" x2="58" y2="12"/><line x1="70" y1="6" x2="70" y2="12"/>
-          <line x1="34" y1="66" x2="34" y2="72"/><line x1="46" y1="66" x2="46" y2="72"/><line x1="58" y1="66" x2="58" y2="72"/><line x1="70" y1="66" x2="70" y2="72"/>
-          <line x1="16" y1="24" x2="22" y2="24"/><line x1="16" y1="39" x2="22" y2="39"/><line x1="16" y1="54" x2="22" y2="54"/>
-          <line x1="82" y1="24" x2="88" y2="24"/><line x1="82" y1="39" x2="88" y2="39"/><line x1="82" y1="54" x2="88" y2="54"/>
-        </g>
-        <rect x="22" y="12" width="60" height="54" rx="5" fill="#2b2b2b"/>
-        <rect x="32" y="22" width="40" height="34" fill="#5f9e1c"/>
-        <text x="52" y="44" text-anchor="middle" fill="#fff" font-family="Bahnschrift, Arial" font-weight="700" font-size="13">GPU</text>
-        <path d="M96 39 H118" stroke="#b42318" stroke-width="3" stroke-dasharray="4 3"/><path d="M118 33 L128 39 L118 45 Z" fill="#b42318"/>
-        <text x="136" y="44" fill="#b42318" font-family="Bahnschrift, Arial" font-weight="700" font-size="14">CHINA?</text>
-        <line x1="210" y1="56" x2="210" y2="36" stroke="#333" stroke-width="3"/>
-        <ellipse cx="210" cy="30" rx="6" ry="9" fill="#333"/>
-        <rect x="150" y="58" width="88" height="16" fill="#1d2b4c"/>
-        <text x="194" y="70" text-anchor="middle" fill="#fff" font-family="Bahnschrift, Arial" font-weight="700" font-size="10" letter-spacing="1">U.S. SENATE</text>
+      <svg viewBox="0 0 244 78" aria-label="Ethiopia's flag and a prime minister's office becoming a presidency">
+        <rect width="244" height="78" fill="#f3efe2"/>
+        <!-- Ethiopia's flag: green, yellow, red, with the blue emblem and star -->
+        <rect x="14" y="14" width="84" height="16" fill="#078930"/>
+        <rect x="14" y="30" width="84" height="16" fill="#fcdd09"/>
+        <rect x="14" y="46" width="84" height="16" fill="#da121a"/>
+        <circle cx="56" cy="38" r="12" fill="#0f47af"/>
+        <polygon points="56,29.5 57.9,35.4 63.6,35.5 59,39 60.7,44.5 56,41.2 51.3,44.5 53,39 48.4,35.5 54.1,35.4" fill="#fcdd09"/>
+        <rect x="14" y="14" width="84" height="48" fill="none" stroke="#666" stroke-width="1"/>
+        <!-- prime minister to president -->
+        <text x="172" y="22" text-anchor="middle" fill="#6b5a48" font-family="Bahnschrift, Arial" font-weight="700" font-size="10" letter-spacing="1">PARLIAMENT VOTES</text>
+        <text x="122" y="46" fill="#1e2a44" font-family="Bahnschrift, Arial" font-weight="700" font-size="17">PM</text>
+        <path d="M148 40 H166 V34 L178 41 L166 48 V42 H148 Z" fill="#078930"/>
+        <text x="182" y="46" fill="#b42318" font-family="Bahnschrift, Arial" font-weight="700" font-size="14">PRES.</text>
+        <text x="172" y="66" text-anchor="middle" fill="#3c4150" font-family="Bahnschrift, Arial" font-weight="600" font-size="11">Abiy · April 2027</text>
       </svg>
       <div class="words">
-        <div class="tag"><span>USA · Tech</span><span class="sure confirmed">CONFIRMED</span></div>
-        <h2>Nvidia's Huang grilled by senators over AI chips</h2>
-        <p>First public hearing, on chips diverted to China and a Megaspeed tie <span class="src">Reuters</span></p>
+        <div class="tag"><span>Africa · Ethiopia</span><span class="sure official">OFFICIAL</span></div>
+        <h2>Ethiopia votes to switch to a presidential system</h2>
+        <p>Parliament amends the constitution; PM Abiy plans to be president from April 2027 <span class="src">Reuters</span></p>
       </div>
     </article>
 
@@ -462,7 +461,7 @@
       </svg>
       <div class="key">
         <span class="sure official">OFFICIAL</span> the authority's own word &nbsp;
-        <span class="sure confirmed">CONFIRMED</span> 2+ major outlets<br>
+        <span class="sure confirmed">CONFIRMED</span> 2+ outlets<br>
         <span class="sure reported">REPORTED</span> one outlet &nbsp;
         <span class="sure claim">CLAIM</span> one side's word, unverified
       </div>
@@ -470,25 +469,34 @@
     <div class="box also">
       <h3>ALSO ON THURSDAY 3 DECEMBER</h3>
       <ul>
-        <li><b>12</b>US: federal shutdown looms after 11 Dec</li>
-        <li><b>13</b>Trump: Nobel chair's ouster is "political"</li>
-        <li><b>14</b>Kim Jong Un wraps up first state visit to China</li>
-        <li><b>15</b>Houthi missile debris hits Riyadh tower, 4 hurt</li>
-        <li><b>16</b>Malaysia: ex-PM Muhyiddin cleared of sedition</li>
-        <li><b>17</b>Nigeria: gunmen kill dozens in Niger State raids</li>
-        <li><b>18</b>Kenya: Gachagua accuses Ruto of 2027 rigging plot</li>
-        <li><b>19</b>Israel: six MPs quit Bennett's party for Eisenkot</li>
-        <li><b>20</b>Hong Kong logs its hottest December day</li>
-        <li><b>21</b>N. Ireland nurses start industrial action on pay</li>
-        <li><b>22</b>Mexico City curbs car use under a smog alert</li>
-        <li><b>23</b>Brazil signs airline rescue of up to R$3bn</li>
-        <li><b>24</b>China moves US scholar Min Zin to criminal detention</li>
-        <li><b>25</b>Japan to field hypersonic glide missiles in Hokkaido</li>
-        <li><b>26</b>Four Syrian troops killed at a Saudi naval camp</li>
-        <li><b>27</b>UAE's Lana Nusseibeh bids to lead the UN</li>
+        <li><b>12</b>US shutdown looms after 11 Dec</li>
+        <li><b>13</b>Nvidia's Huang faces Senate on chips</li>
+        <li><b>14</b>Trump: Nobel chair ouster "political"</li>
+        <li><b>15</b>Kim Jong Un wraps up China visit</li>
+        <li><b>16</b>Riyadh: Houthi missile debris hurts 4</li>
+        <li><b>17</b>Syrian navy chief killed at Saudi base</li>
+        <li><b>18</b>Malaysia: Muhyiddin cleared of sedition</li>
+        <li><b>19</b>Nigeria: dozens killed in Niger State</li>
+        <li><b>20</b>Kenya: Gachagua alleges 2027 rig plot</li>
+        <li><b>21</b>Israel: 6 MPs quit Bennett's party</li>
+        <li><b>22</b>Hong Kong's hottest December day</li>
+        <li><b>23</b>N. Irish nurses begin pay action</li>
+        <li><b>24</b>Mexico City curbs cars in smog alert</li>
+        <li><b>25</b>Brazil signs R$3bn airline rescue</li>
+        <li><b>26</b>China holds US scholar Min Zin</li>
+        <li><b>27</b>Japan to deploy hypersonic gliders</li>
+        <li><b>28</b>UAE's Nusseibeh bids to lead the UN</li>
+        <li><b>29</b>Denmark joins French nuclear deterrent</li>
+        <li><b>30</b>France votes Haiti 1825-debt panel</li>
+        <li><b>31</b>Mexico: 4 mayors held in graft sweep</li>
+        <li><b>32</b>Serbia: 2 Russians held in crypto case</li>
+        <li><b>33</b>Venezuela: González to end his exile</li>
+        <li><b>34</b>Strategy shares sink 15% with bitcoin</li>
+        <li><b>35</b>Sri Lanka arrests 17 Indian fishermen</li>
+        <li><b>36</b>Hasina: return to Bangladesh may slip</li>
       </ul>
       <div class="datecheck"><b>DATE CHECK · LEFT OUT, NOT 3 DEC:</b> Buffett's death · Mauritania shipwreck · Kim's Beijing arrival (all 1 Dec)</div>
-      <div class="note">All 27 stories happened or were first reported on 3 Dec 2026 · drawn, not photographs · Reuters, AP, AFP, NASA, WMO, UN News, Yonhap</div>
+      <div class="note">All 36 stories happened or were first reported on 3 Dec 2026 · drawn, not photographs · Reuters, AP, AFP, NASA, WMO, UN News, Yonhap</div>
     </div>
   </section>
 </main>
@@ -520,7 +528,7 @@
   (function drawPins() {
     const places = [
       [1, 56.5, 26.5], [2, 30.5, 50.5], [3, -77, 39], [4, -120, 0], [5, 34.4, 31.5], [6, 77.2, 28.6],
-      [7, 127, 37.5], [8, -82, 43], [9, -72.3, 18.5], [10, 85.3, 27.7], [11, -25, 5],
+      [7, 127, 37.5], [8, 38.7, 9], [9, -72.3, 18.5], [10, 85.3, 27.7], [11, -25, 5],
     ];
     const g = document.getElementById('pins');
     for (const [n, lon, lat] of places) {
